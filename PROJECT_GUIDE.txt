@@ -1,0 +1,3 @@
+Start MongoDB. In one terminal: cd backend && npm install && copy .env.example .env && edit .env && npm run seed:admin && npm run dev
+In another terminal: cd frontend && npm install && copy .env.example .env && npm run dev
+See README.md for full setup and API testing.

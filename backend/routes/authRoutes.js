@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { changeEmail, changePassword, login, me, verifyOtp } from "../controllers/authController.js";
+import { authenticate } from "../middleware/auth.js";
+const router = Router();
+router.post("/register", (_req, res) => res.status(403).json({ message: "Public registration is disabled. Contact the receptionist to create an account." }));
+router.post("/login", login);
+router.post("/verify-otp", verifyOtp);
+router.get("/me", authenticate, me);
+router.patch("/password", authenticate, changePassword);
+router.patch("/email", authenticate, changeEmail);
+export default router;
